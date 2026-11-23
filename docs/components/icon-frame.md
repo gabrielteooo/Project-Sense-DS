@@ -9,7 +9,7 @@ Public export: `FmsIconFrame`
 | Source | Location |
 | --- | --- |
 | Figma (Project Sense Master Design System) | [icon frame set `472:11122`](https://www.figma.com/design/eQ5MZ0P3yMk6SMjGtfBbmS/Project-Sense-Master-Design-System?node-id=472-11122) |
-| Handbook | Foundations → Icons designer guide (`handbook/content/foundation/icons-designer-guide.json`) |
+| Tokens | `tokens/dist/foundation/colors.resolved.json` (`colorIcon`, `colorIconHover`, `colorTextLightSolid`, `colorPrimary`); `tokens/dist/antd/theme.json` seed (`fontSizeIcon`) |
 | Code | `packages/fms-ui/src/icon-frame/FmsIconFrame.tsx` |
 | Storybook | `Components/Icon frame` |
 

@@ -9,9 +9,7 @@ Public export: `FmsButton`
 | Source | Location |
 | --- | --- |
 | Figma (Project Sense Master Design System) | [Button set `376:26847`](https://www.figma.com/design/eQ5MZ0P3yMk6SMjGtfBbmS/Project-Sense-Master-Design-System?node-id=376-26847) — file `eQ5MZ0P3yMk6SMjGtfBbmS` |
-| Handbook spec page | `/components/button` — file `6kT7I28zU5LC7cedwE87Ce`, node `115:606` |
-| Handbook JSON | `handbook/content/components/button.json` |
-| Token files | `tokens/dist/components/button.resolved.json` |
+| Tokens | `tokens/dist/components/button.resolved.json`; foundation `tokens/dist/foundation/size.resolved.json` (control heights) |
 | Code | `packages/fms-ui/src/button/FmsButton.tsx` |
 | Storybook | `Components/Button` |
 
@@ -25,7 +23,7 @@ Review: **Approved** (design sign-off).
 - **Tertiary** — lower-priority optional action.
 - **Link** — navigation or in-copy action (underlined).
 - **Danger** — destructive actions (Delete, Reject).
-- Do **not** use a raw `antd` `Button` or handbook `FmsDocButton` in product screens.
+- Do **not** use a raw `antd` `Button` in product screens.
 
 ## Figma → code properties
 
@@ -48,7 +46,7 @@ Figma component properties on set `376:26847`: Type, Size, State, Content, Dange
 
 Defaults: `variant="primary"`, `size="base"`.
 
-Also passed through from Ant: `loading`, `htmlType`, `href`, `onClick`, `block`, `className`. **`loading` is supported in product** (Ant spinner + `aria-busy`); it is handbook/Ant-only and is not a variant on Figma set `376:26847`.
+Also passed through from Ant: `loading`, `htmlType`, `href`, `onClick`, `block`, `className`. **`loading` is supported in product** (Ant spinner + `aria-busy`); it is not a variant on Figma set `376:26847`.
 
 ## States and behaviour
 
@@ -108,11 +106,11 @@ See [token-mapping.md](../token-mapping.md) Button row: radius 8/6/4 by size, pa
 
 | Topic | Decision |
 | --- | --- |
-| Corner radius (small / x-small) | Handbook table lists **8px / 6px**; Figma set uses **6px / 4px**. **`@fms/ui` and tokens follow Figma** until the handbook spec page is updated. |
-| Tertiary padding (base) | Handbook **8px**; Figma **`paddingInlineLG` 16px**. **Follow Figma** in implementation. |
-| x-small icon–label gap | Handbook **4px**; Figma **`marginXS` 8px**. **Follow Figma** in implementation. |
+| Corner radius (small / x-small) | Figma / tokens: **8 / 6 / 4** (`borderRadiusLG` / `borderRadius` / `borderRadiusSM` on `antdTheme.components.Button`) |
+| Tertiary padding (base) | **`paddingInlineLG` 16px** from button tokens / theme |
+| x-small icon–label gap | **`marginXS` 8px** per Figma spacing |
 | Leading icon API | No third Figma **Content** value. **Basic** + Figma **`Icon`** boolean → `icon` or `iconClass` + `children`. **Icon Only** → `iconOnly` + icon + `aria-label`. |
 | Shape | **Default** only in this set. Do **not** expose Ant `shape` (`circle` / `round`) until Figma publishes variants. |
-| Loading | **Keep** Ant `loading` in product (documented in handbook; not on the Figma variant matrix). |
+| Loading | **Keep** Ant `loading` in product (not on the Figma variant matrix). |
 | Code Connect | `376:26847` → `FmsButton` via `packages/fms-ui/src/button/FmsButton.figma.ts` (`npm run figma:connect:publish` from repo root). |
 | Font Awesome | Kit **`cb852485b6`** via `FmsThemeProvider`; product apps need FA npm auth for `@awesome.me/kit-cb852485b6`. |

@@ -1,0 +1,24 @@
+.fmsTabs {
+  font-weight: 400;
+}
+
+.tabLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ant-margin-xxs, 4px);
+}
+
+.fmsTabs :global(.ant-tabs-tab-btn) {
+  display: inline-flex;
+  align-items: center;
+}
+
+/**
+ * Figma Position=Left, State=Active — selected fill.
+ * No Tabs.Component token and no Ant `itemSelectedBg`. Foundation
+ * Colors.Brand.Secondary.colorSecondaryBgHover (`#CBE8E7`).
+ * Top tabs keep ink-bar only.
+ */
+.fmsTabs:global(.ant-tabs-left) :global(.ant-tabs-tab.ant-tabs-tab-active) {
+  background: #cbe8e7;
+}

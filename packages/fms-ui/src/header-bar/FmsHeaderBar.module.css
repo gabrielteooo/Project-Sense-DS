@@ -1,0 +1,143 @@
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ant-margin, 16px);
+  width: 100%;
+  background: var(--ant-color-bg-container);
+  border-bottom: var(--ant-line-width, 1px) solid var(--ant-color-split);
+  box-shadow: var(--ant-box-shadow);
+  /* Space.Padding.padding2XL 40 — Ant has no 40px padding token */
+  padding: var(--ant-padding-lg, 24px) 40px;
+}
+
+.rootTabs {
+  padding-bottom: 0;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ant-margin, 16px);
+  min-height: 32px;
+  width: 100%;
+}
+
+.utilities {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ant-margin, 16px);
+  min-width: 0;
+}
+
+.utilityButton,
+.avatarButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ant-color-icon);
+}
+
+.utilityButton {
+  width: 32px;
+  height: 32px;
+}
+
+.utilityButton:hover,
+.utilityButton:focus-visible {
+  color: var(--ant-color-icon-hover);
+}
+
+.utilityButton:focus-visible,
+.avatarButton:focus-visible {
+  outline: var(--ant-line-width-bold, 2px) solid var(--ant-color-primary);
+  outline-offset: 2px;
+}
+
+.avatarButton {
+  border-radius: 50%;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ant-margin, 16px);
+  width: 100%;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ant-margin-xxs, 4px);
+  min-width: 0;
+}
+
+.title:global(.ant-typography) {
+  margin: 0;
+  color: var(--ant-color-text);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ant-color-text-tertiary);
+  font-size: var(--ant-font-size-sm, 14px);
+  line-height: 22px;
+  font-weight: 400;
+}
+
+.trailing {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.trailingInner {
+  display: flex;
+  align-items: center;
+  gap: var(--ant-margin, 16px);
+}
+
+.timestamp {
+  margin: 0;
+  color: var(--ant-color-text-tertiary);
+  font-size: var(--ant-font-size-sm, 14px);
+  line-height: 22px;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.timestampValue {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ant-margin-xs, 8px);
+}
+
+/* Header hosts the tab list only — pane bodies belong on the page. */
+.tabs:global(.ant-tabs) {
+  width: 100%;
+}
+
+.tabs:global(.ant-tabs) :global(.ant-tabs-nav) {
+  margin-bottom: 0;
+}
+
+.tabs:global(.ant-tabs) :global(.ant-tabs-content-holder) {
+  display: none;
+}

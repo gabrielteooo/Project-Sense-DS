@@ -52,6 +52,22 @@ export const FMS_COMPONENT_CATALOG: readonly FmsComponentCatalogEntry[] = [
     docs: 'docs/components/badge.md',
   },
   {
+    id: 'avatar',
+    figmaName: 'Avatar',
+    exportName: 'FmsAvatar',
+    importPath: '@fms/ui',
+    status: 'ready',
+    docs: 'docs/components/avatar.md',
+  },
+  {
+    id: 'tabs',
+    figmaName: 'Tabs',
+    exportName: 'FmsTabs',
+    importPath: '@fms/ui',
+    status: 'ready',
+    docs: 'docs/components/tabs.md',
+  },
+  {
     id: 'dropdown',
     figmaName: 'Dropdown',
     handbookSlug: 'dropdown',
@@ -76,10 +92,11 @@ export const FMS_COMPONENT_CATALOG: readonly FmsComponentCatalogEntry[] = [
   },
   {
     id: 'header-bar',
-    figmaName: 'Header Bar',
+    figmaName: 'Global header',
     exportName: 'FmsHeaderBar',
     importPath: '@fms/ui',
-    status: 'planned',
+    status: 'ready',
+    docs: 'docs/components/header-bar.md',
   },
   {
     id: 'app-shell',

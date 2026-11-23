@@ -80,5 +80,4 @@ See [token-mapping.md](../token-mapping.md) — `antdTheme.components.Breadcrumb
 | Topic | Decision |
 | --- | --- |
 | 2nd breadcrumb link | Standard **Breadcrumb Link** (`376:10769`); ellipsis/menu not in published Figma set — hold until design adds a truncated variant. |
-| Handbook | No handbook spec changes until explicitly requested. |
 | Code Connect | `446:26123` → `FmsBreadcrumbs`; `376:10769` → `FmsBreadcrumbLink`; `358:3583` separator nestable (`npm run figma:connect:publish`). |

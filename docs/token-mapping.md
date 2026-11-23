@@ -15,7 +15,7 @@ npm run tokens:build          (scripts/tokens-build.mjs)
         ├─ tokens/effects/        shadows, gradients
         ├─ tokens/typography/
         └─ tokens/dist/
-              ├─ css/foundation.css     --fms-*  (handbook + Storybook)
+              ├─ css/foundation.css     --fms-*  (Storybook / reference CSS)
               ├─ *.resolved.json
               └─ antd/theme.json        GENERATED — do not edit
                         │
@@ -31,7 +31,15 @@ Sources: `tokens/source/foundation.tokens.json`, `effects.tokens.json`, `textsty
 Builder: `scripts/build-antd-theme.mjs` writes `tokens/dist/antd/theme.json`.  
 Runtime adapter: `packages/fms-ui/src/theme/antdTheme.ts`.
 
-Handbook CSS uses `--fms-*` from `foundation.css`. Product Ant components use **ConfigProvider tokens**, not those CSS variables, unless a wrapper reads a `--fms-*` value on purpose.
+`foundation.css` exposes `--fms-*` for Storybook / handbook layouts only. Product wrappers use **ConfigProvider** tokens (`--ant-*`) from `antdTheme`.
+
+## Mapping order (wrappers)
+
+When implementing or reviewing a `Fms*` component:
+
+1. **Component tokens** — if `tokens/dist/components/<name>.resolved.json` has the key, map it onto the matching Ant `components.<Name>` token. If the key is missing, that is fine: do not invent a component token and do not reuse another component’s tokens (e.g. Select `optionSelectedBg` on Tabs).
+2. **Ant Design** — seed tokens already on `antdTheme` (`colorPrimary`, `colorText`, `controlHeight*`, …) or Ant’s default for that component. Least extra mapping; prefer `--ant-*`.
+3. **FMS foundation** — colour / space / type from `tokens/dist/foundation/` when Ant still cannot express the Figma value. Add the seed in `antdTheme.ts` (same pattern as `colorPrimaryBg`) or a scoped wrapper style with a documented foundation path. Do not read `--fms-*` in `@fms/ui`.
 
 ## Generated `theme.json` vs ConfigProvider
 
@@ -52,6 +60,7 @@ Handbook CSS uses `--fms-*` from `foundation.css`. Product Ant components use **
 | --- | --- | --- | --- | --- |
 | `colorPrimary` | Colors.Brand.Primary | `#00636A` | same | |
 | `colorPrimaryBg` | Colors.Brand.Primary (`colors.resolved.json`) | — | `#C7EBEA` | Not on generated `theme.json` seed; added in `antdTheme.ts` for primary badges and other light-primary fills |
+| `colorSplit` | Colors.Neutral.Border.colorSplit | — | `#E2E2E2` | Not on generated `theme.json` seed; added in `antdTheme.ts` for Global header bottom border (and other Ant split lines) |
 | `colorPrimaryHover` | same | `#008585` | same | Not a darkened `#004f55` |
 | `colorPrimaryActive` | same | `#005055` | same | |
 | `colorSuccess` | System.Success | `#509C22` | same | |
@@ -93,14 +102,16 @@ Fill in as each wrapper is implemented. Leave rows blank rather than guessing.
 
 | Component | Figma / tokens | Ant token or prop | Conversion / exception | Status |
 | --- | --- | --- | --- | --- |
-| Button | Project Sense set `376:26847`; handbook `/components/button` | `FmsButton` → Ant `Button` | Size `base`→`large` 40, `small`→`middle` 32, `x-small`→`small` 24. Type `secondary`→`type="default"`, `tertiary`→`text`, `link`→`link`. Radius **8 / 6 / 4** (Figma `borderRadiusLG` / `borderRadius` / `borderRadiusSM`) — handbook table says 8 / 8 / 6. Padding inline **16 / 12 / 8**. Disabled bg `#E4E4E4`. `colorLink` = `colorPrimary`. Tertiary colour forced to primary teal via `.fmsBtn.ant-btn-text` (non-danger only). Danger hover uses seed `colorErrorHover` / `colorErrorBg` (Ant dangerous styles). Link hugs content + underline. `cssVar: true` so scoped CSS can use `--ant-color-*`. | ready |
+| Button | Figma `376:26847`; `tokens/dist/components/button.resolved.json` | `FmsButton` → Ant `Button` | Size `base`→`large` 40, `small`→`middle` 32, `x-small`→`small` 24. Type `secondary`→`type="default"`, `tertiary`→`text`, `link`→`link`. Radius **8 / 6 / 4** (`borderRadiusLG` / `borderRadius` / `borderRadiusSM`). Padding inline **16 / 12 / 8**. Disabled bg `#E4E4E4`. `colorLink` = `colorPrimary`. Tertiary colour forced to primary teal via `.fmsBtn.ant-btn-text` (non-danger only). Danger hover uses seed `colorErrorHover` / `colorErrorBg` (Ant dangerous styles). Link hugs content + underline. `cssVar: true` so scoped CSS can use `--ant-color-*`. | ready |
 | Icon frame | Figma `icon frame` `472:11122` | `FmsIconFrame` | FA kit glyph; `type` solid/regular/brand; `tone` default (`colorIcon`), onDark (`colorTextLightSolid`), inherit. `size` 12/14/16. Optional `hoverable` → `colorIconHover`. Button uses `FmsIconFrame` with `inherit`. | ready |
 | Breadcrumbs | Figma `446:26123` | `FmsBreadcrumbs` → Ant `Breadcrumb` | 14px; link `rgba(0,0,0,0.88)`; current `0.55`; separator `/`; separator margin 8; hover bg Ant `colorBgTextHover`. Items use `FmsIconFrame` 14px when `icon` + `iconName`. | ready |
 | Badge | Figma `399:66` `*Badge* / Basic` | `FmsBadge` → Ant `Badge` | `colorVariant` default → Ant error count; `primary` → fill `colorPrimaryBg` `#C7EBEA`, count `colorPrimary` `#00636A` (foundation + seed; scoped CSS on wrapper). Size `base`→Ant `default` (indicator 20px, 14px type); `small`→Ant `small` (16px, 8px, weight 400, centered). Dot 8px. `overflowCount` default 99. Component metrics from `tokens/dist/components/badge.resolved.json`. | in review |
-| Dropdown | handbook Dropdown | | | planned |
-| Input | | | | planned |
-| Side Menu Bar | handbook shell nodes in `handbook/FIGMA.md` | | Product chrome may differ from handbook site chrome | planned |
-| Header Bar | | | | planned |
+| Avatar | Figma `398:11741` `*Avatar*` | `FmsAvatar` → Ant `Avatar` | Sizes 24/32/40 (`small`/`default`/`large`). Size=Custom not published. Text avatar: primary bg via scoped CSS. Icon: `colorTextPlaceholder` (Ant `avatarBg`). 12px initials type. `badge` → `FmsBadge` dot. Icons via `FmsIconFrame`. Tokens: `tokens/dist/components/avatar.resolved.json`. | ready |
+| Tabs | Figma `*Tabs* / Basic` `512:65398`, Tab Item `412:12091` | `FmsTabs` → Ant `Tabs` `type="line"` | `position` top \| left only. `size` default→`middle`, large, small. Component tokens: ink `linkBarColor` `#00636A`; item hover/selected/active/default; gutter 32. **Left Active** fill has no Tabs component token and no Ant `itemSelectedBg` — foundation `Colors.Brand.Secondary.colorSecondaryBgHover` `#CBE8E7` via scoped CSS (not `--fms-*`, not Select tokens). Icons via `FmsIconFrame`. Code Connect: `FmsTabs.figma.ts` + `FmsTabItem.figma.ts`. | ready |
+| Dropdown | Figma (TBD) + component tokens when exported | | | planned |
+| Input | Figma (TBD) + `tokens/dist/components/input.resolved.json` when exported | | | planned |
+| Side Menu Bar | Figma (TBD) + tokens when exported | | | planned |
+| Global header | Figma `Global header_base` `700:84831`. No `header-bar.resolved.json`. | `FmsHeaderBar` composition (`FmsBreadcrumbs`, `FmsIconFrame`, `FmsAvatar`, `FmsButton`, `FmsTabs`, Ant `Typography.Title` level 3). Not `Layout.Header`. | Type default \| tabs (Search maps to `default` until `FmsInput`). Padding 24×40 (`paddingLG` / foundation `padding2XL`). Border `colorSplit` `#E2E2E2`. Title Heading/3 24/32 (`Typography` `fontSizeHeading3` / `lineHeightHeading3` 32/24). Subtitle + timestamp `colorTextTertiary` (Figma `colorTextDescription` 55%). Avatar 32px → `FmsAvatar` `default`. Collapse toggles page filter region below header. Code Connect: `FmsHeaderBar.figma.ts`. | ready |
 | App Shell | | | | planned |
 
 ## Refreshing tokens

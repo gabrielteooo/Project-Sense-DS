@@ -62,7 +62,7 @@ Add examples that match Figma samples or typical product patterns.
 
 ## Token exceptions
 
-Link rows added in [token-mapping.md](../token-mapping.md) for this component (radius, padding, heights).
+Map in order: **this component’s** `tokens/dist/components/<name>.resolved.json` → **Ant** seed / defaults → **FMS foundation**. Skip keys that are not in the component JSON (do not invent or borrow another component’s tokens). Link rows in [token-mapping.md](../token-mapping.md).
 
 ## Open questions
 

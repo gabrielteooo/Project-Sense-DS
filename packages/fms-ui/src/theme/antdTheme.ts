@@ -46,6 +46,8 @@ export const antdTheme: ThemeConfig = {
     colorLinkActive: generatedToken.colorPrimaryActive,
     colorBgContainerDisabled: '#E4E4E4',
     colorTextDisabled: 'rgba(0, 0, 0, 0.25)',
+    /** Colors.Neutral.Border.colorSplit — missing from generated theme.json */
+    colorSplit: '#E2E2E2',
   },
   components: {
     Button: {
@@ -85,6 +87,39 @@ export const antdTheme: ThemeConfig = {
       textFontSize: 14,
       textFontSizeSM: 8,
       textFontWeight: 400,
+    },
+    Avatar: {
+      containerSize: 32,
+      containerSizeLG: 40,
+      containerSizeSM: 24,
+      textFontSize: 12,
+      textFontSizeLG: 12,
+      textFontSizeSM: 12,
+      iconFontSize: 14,
+      iconFontSizeLG: 16,
+      iconFontSizeSM: 12,
+      groupSpace: 4,
+      groupOverlapping: -8,
+      groupBorderColor: '#FFFFFF',
+    },
+    Typography: {
+      fontSizeHeading3: 24,
+      /** Figma Heading/3 line 32px at 24px size — Ant seed is a ratio */
+      lineHeightHeading3: 32 / 24,
+    },
+    Tabs: {
+      inkBarColor: '#00636A',
+      itemColor: 'rgba(0, 0, 0, 0.88)',
+      itemHoverColor: '#008585',
+      itemSelectedColor: '#00636A',
+      itemActiveColor: '#005055',
+      horizontalItemGutter: 32,
+      titleFontSize: 14,
+      titleFontSizeLG: 16,
+      titleFontSizeSM: 12,
+      horizontalItemPadding: '12px 0',
+      horizontalItemPaddingLG: '16px 0',
+      horizontalItemPaddingSM: '8px 0',
     },
   },
 };

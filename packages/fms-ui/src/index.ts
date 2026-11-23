@@ -16,6 +16,12 @@ export { FmsBreadcrumbLink } from './breadcrumbs/FmsBreadcrumbLink';
 export type { FmsBreadcrumbLinkProps } from './breadcrumbs/FmsBreadcrumbLink';
 export { FmsBadge } from './badge/FmsBadge';
 export type { FmsBadgeColorVariant, FmsBadgeProps, FmsBadgeSize } from './badge/FmsBadge';
+export { FmsAvatar } from './avatar/FmsAvatar';
+export type { FmsAvatarProps, FmsAvatarShape, FmsAvatarSize } from './avatar/FmsAvatar';
+export { FmsTabs } from './tabs/FmsTabs';
+export type { FmsTabItem, FmsTabsPosition, FmsTabsProps, FmsTabsSize } from './tabs/FmsTabs';
+export { FmsHeaderBar } from './header-bar/FmsHeaderBar';
+export type { FmsHeaderBarProps, FmsHeaderBarType } from './header-bar/FmsHeaderBar';
 export {
   FMS_COMPONENT_CATALOG,
   catalogEntryForFigmaName,

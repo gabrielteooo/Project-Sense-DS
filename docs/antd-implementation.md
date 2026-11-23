@@ -2,7 +2,7 @@
 
 FMS product UI is **Ant Design 5** plus a thin `@fms/ui` layer. Do not fork [ant-design](https://github.com/ant-design/ant-design). Do not rebuild primitives as native HTML when Ant already provides them.
 
-Handbook previews (`FmsDocButton`, CSS in `handbook/src/styles/handbook.css`) are for documentation only.
+**Spec sources for `@fms/ui`:** Project Sense DS **Figma** + `tokens/dist` (foundation and `components/*.resolved.json`). Record mappings in `docs/components/*.md` and [token-mapping.md](token-mapping.md). Do not implement product wrappers from the separate handbook site (`handbook/`).
 
 ## When to use what
 
@@ -12,7 +12,13 @@ Handbook previews (`FmsDocButton`, CSS in `handbook/src/styles/handbook.css`) ar
 | **Wrapper** (`FmsButton`, …) | Figma names, variants, or composition differ from Ant’s API, or you must lock a default | Figma `secondary` → Ant `type="default"`; Figma size `base` → Ant `size="large"` |
 | **Scoped styles** | A spec pixel (padding, gap, min-width) cannot be expressed as an Ant token or wrapper prop | CSS module or `className` on the **wrapper root** only |
 
-Try tokens first, then a wrapper, then the smallest scoped override. If a new global token would fix several components, add it in `packages/fms-ui/src/theme/antdTheme.ts` and document it in [token-mapping.md](token-mapping.md).
+Try tokens in this order, then a wrapper, then the smallest scoped override:
+
+1. **This component’s tokens** in `tokens/dist/components/<name>.resolved.json` → matching Ant `components.<Name>` token. If the key is not in that file, do **not** invent a component token (do not borrow Select/Menu/etc. tokens for another wrapper).
+2. **Ant Design** seed or the Ant component’s own default — least extra mapping. Prefer `--ant-*` from `FmsThemeProvider` (`cssVar: true`).
+3. **FMS foundation** (colour, space, type) via `antdTheme` seed (`colorPrimary`, `controlHeight*`, …) when Ant still cannot express the Figma pixel.
+
+If a new **foundation** seed would fix several components, add it in `packages/fms-ui/src/theme/antdTheme.ts` and document it in [token-mapping.md](token-mapping.md). Product wrappers must not rely on `--fms-*` (`foundation.css` is Storybook/handbook only).
 
 ## What wrappers must preserve
 
@@ -67,7 +73,7 @@ import { FmsThemeProvider } from '@fms/ui';
 
 - Typeface: **Inter** 400 / 500 / 600. Consuming apps and Storybook must load the font; the theme only sets `fontFamily`.
 - Icons: **Font Awesome 6 Pro** via kit `@awesome.me/kit-cb852485b6`. `FmsThemeProvider` imports `icons/css/all.min.css`. Use Figma class names (`fa-regular`, `fa-solid`, `fa-light`). Do not switch an approved component to `@ant-design/icons` unless the spec uses those glyphs. Install needs Font Awesome npm auth (`.npmrc.example`).
-- CSS variables `--fms-*` from `tokens/dist/css/foundation.css` are available in Storybook; prefer Ant tokens inside wrappers unless a variable maps 1:1.
+- CSS variables `--fms-*` from `tokens/dist/css/foundation.css` are Storybook / handbook only. Product wrappers use `--ant-*` from ConfigProvider.
 
 ## Light mode
 
