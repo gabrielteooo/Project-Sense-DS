@@ -2,11 +2,11 @@
 
 Design tokens and the **FMS Design System Handbook** site (React/Vite). Handbook Figma file: `6kT7I28zU5LC7cedwE87Ce`.
 
-**`@fms/ui`** and Storybook live on branch **`ds/storybook`** — see **[docs/BRANCHING.md](./docs/BRANCHING.md)**.
+**`@fms/ui`** and Storybook live on branch **`storybook`** — see **[docs/BRANCHING.md](./docs/BRANCHING.md)**.
 
 Local clone folder name: **`FMS DS Handbook`**.
 
-**Branches:** you are on **`ds/storybook`** (Storybook + `@fms/ui`). Handbook production deploy uses **`main`**. See **[docs/BRANCHING.md](./docs/BRANCHING.md)**.
+**Branches:** you are on **`storybook`** (Storybook + `@fms/ui`). Handbook production deploy uses **`main`**. See **[docs/BRANCHING.md](./docs/BRANCHING.md)**.
 
 Cursor / agent instructions: **[AGENTS.md](./AGENTS.md)**.
 
@@ -29,7 +29,7 @@ npm run handbook:build      # Production build → handbook/dist/ (gitignored)
 npm run build               # tokens:build + handbook:build (Vercel)
 ```
 
-Storybook and `@fms/ui` typecheck: **`git checkout ds/storybook`**, then `npm install` and `npm run storybook` at repo root.
+Storybook and `@fms/ui` typecheck: **`git checkout storybook`**, then `npm install` and `npm run storybook` at repo root.
 
 ## Deploy on Vercel
 

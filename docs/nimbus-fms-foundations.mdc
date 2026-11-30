@@ -28,7 +28,7 @@ After Figma variable updates: run `npm run tokens:build` in the handbook repo an
 
 Do **not** pass `theme.json` into `ConfigProvider` raw. Apply the adapter rules from the handbook:
 
-- Handbook reference: `docs/token-mapping.md` (seed conversions); Ant adapter `antdTheme.ts` on Project Sense DS branch **`ds/storybook`** (`packages/fms-ui/src/theme/antdTheme.ts`)
+- Handbook reference: `docs/token-mapping.md` (seed conversions); Ant adapter `antdTheme.ts` on Project Sense DS branch **`storybook`** (`packages/fms-ui/src/theme/antdTheme.ts`)
 - Drop `meta`; set `lineHeight` to **ratio** (24÷16 = 1.5), not `24` px
 - `fontFamily`: Inter + system fallback
 - Add `controlHeight` 32, `controlHeightLG` 40, `controlHeightSM` 24

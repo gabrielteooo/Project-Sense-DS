@@ -1,6 +1,6 @@
 # FMS Design System — agent instructions
 
-> **Branch `ds/storybook`** — `@fms/ui`, Storybook, and component-building agents run here. Handbook + Vercel deploy stay on **`main`**. See [docs/BRANCHING.md](docs/BRANCHING.md).
+> **Branch `storybook`** — `@fms/ui`, Storybook, and component-building agents run here. Handbook + Vercel deploy stay on **`main`**. See [docs/BRANCHING.md](docs/BRANCHING.md).
 
 This repository holds **tokens**, the **handbook** (human docs), and **`@fms/ui`** (the product component library). Fresh chats: read this file, then the linked docs for the task type.
 
@@ -101,7 +101,7 @@ Implement or update wrappers in `packages/fms-ui`. Designers review in Storybook
 
 Phase 1 order: **Button → Dropdown → Input → Side Menu Bar → Header Bar → App Shell**.
 
-Commit token changes on **`main`** first, then merge `main` into **`ds/storybook`**. Nimbus uses foundation tokens only — see `docs/nimbus-fms-foundations.mdc`.
+Commit token changes on **`main`** first, then merge `main` into **`storybook`**. Nimbus uses foundation tokens only — see `docs/nimbus-fms-foundations.mdc`.
 
 ---
 
