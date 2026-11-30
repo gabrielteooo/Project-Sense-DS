@@ -1,0 +1,51 @@
+---
+description: Apply FMS foundation tokens with Ant Design on Nimbus screens (no @fms/ui wrappers required).
+alwaysApply: true
+---
+
+# Nimbus — FMS foundation tokens + Ant Design
+
+Nimbus uses **team-owned UI components** and **Ant Design**. Do not implement Figma DS primitives from scratch or duplicate a parallel design-system component library.
+
+## Token source (Project Sense / FMS)
+
+Use the handbook token build output. Prefer a local copy or submodule; adjust `TOKENS_ROOT` if your path differs:
+
+- `TOKENS_ROOT` = `tokens/dist` at repo root, **or** sibling `FMS DS Handbook/tokens/dist`
+
+| Need | File |
+| --- | --- |
+| Ant `ConfigProvider` seed | `TOKENS_ROOT/antd/theme.json` |
+| Colours / brand teal | `TOKENS_ROOT/foundation/colors.resolved.json` |
+| Space | `TOKENS_ROOT/foundation/space.resolved.json` |
+| Control heights (24 / 32 / 40) | `TOKENS_ROOT/foundation/size.resolved.json` |
+| Type | `TOKENS_ROOT/foundation/typography.resolved.json` |
+| Domain CSS variables | `TOKENS_ROOT/css/foundation.css` (`--fms-*`) |
+
+After Figma variable updates: run `npm run tokens:build` in the handbook repo and sync `tokens/dist` into Nimbus.
+
+## Ant theme (required conversions)
+
+Do **not** pass `theme.json` into `ConfigProvider` raw. Apply the adapter rules from the handbook:
+
+- Handbook reference: `docs/token-mapping.md` (seed conversions); Ant adapter `antdTheme.ts` on Project Sense DS branch **`ds/storybook`** (`packages/fms-ui/src/theme/antdTheme.ts`)
+- Drop `meta`; set `lineHeight` to **ratio** (24÷16 = 1.5), not `24` px
+- `fontFamily`: Inter + system fallback
+- Add `controlHeight` 32, `controlHeightLG` 40, `controlHeightSM` 24
+- Add seeds missing from JSON when needed: `colorPrimaryBg` `#C7EBEA`, `colorSplit` `#E2E2E2`, link colours = primary
+
+One root `ConfigProvider` with `cssVar: true`. Prefer `var(--ant-color-*)` in scoped styles over duplicating hex in `global.css`.
+
+## Styling rules
+
+1. **Mapping order:** foundation JSON → Ant seed / defaults → scoped CSS on **your** component root only.
+2. **Domain UI** (`AircraftCard`, programme table, fleet board, modals): team components + CSS modules; use `--fms-*` or foundation JSON for colours/spacing/type—no invented brand hex.
+3. **Forbidden:** global `.ant-btn`, `.ant-table`, `.ant-modal`, etc.; `!important` to fight Ant; pasting Figma MCP CSS into `global.css`.
+4. **Figma MCP:** layout, copy, and visual check only—not a second component spec alongside existing Nimbus + Ant.
+5. **Light mode only** until tokens include dark theme.
+
+## Quick brand reference (when JSON is unavailable)
+
+- Primary: `#00636A` · hover `#008585` · active `#005055` · primary bg `#C7EBEA`
+- Text: `rgba(0,0,0,0.88)` · tertiary/description: `0.55` alpha
+- Border: `#D9D9D9` · split: `#E2E2E2`
