@@ -36,8 +36,6 @@ Do not implement from the unused ds-sandbox-storybook file.
 
 Screen-building and component wrappers: checkout **`storybook`** and follow the full agent table in `AGENTS.md` on that branch (`componentCatalog.ts`, Storybook, Code Connect).
 
-Product apps such as **Nimbus** use foundation tokens + Ant Design; see `docs/nimbus-fms-foundations.mdc` when copied into those repos.
-
 ---
 
 ## Commands (`main`)
