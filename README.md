@@ -4,6 +4,8 @@ Design tokens, the **FMS Design System Handbook** site (React/Vite), and the **`
 
 Local clone folder name: **`FMS DS Handbook`**.
 
+**Branches:** you are on **`ds/storybook`** (Storybook + `@fms/ui`). Handbook production deploy uses **`main`**. See **[docs/BRANCHING.md](./docs/BRANCHING.md)**.
+
 Cursor / agent instructions: **[AGENTS.md](./AGENTS.md)**.
 
 ## Repository layout

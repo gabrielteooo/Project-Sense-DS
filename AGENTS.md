@@ -1,5 +1,7 @@
 # FMS Design System — agent instructions
 
+> **Branch `ds/storybook`** — `@fms/ui`, Storybook, and component-building agents run here. Handbook + Vercel deploy stay on **`main`**. See [docs/BRANCHING.md](docs/BRANCHING.md).
+
 This repository holds **tokens**, the **handbook** (human docs), and **`@fms/ui`** (the product component library). Fresh chats: read this file, then the linked docs for the task type.
 
 | Layer | Path | Who uses it |
