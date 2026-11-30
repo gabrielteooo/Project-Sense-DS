@@ -20,7 +20,7 @@ npm run tokens:build          (scripts/tokens-build.mjs)
               └─ antd/theme.json        GENERATED — do not edit
                         │
                         ▼
-         packages/fms-ui/src/theme/antdTheme.ts  (branch `ds/storybook`)
+         packages/fms-ui/src/theme/antdTheme.ts  (branch `storybook`)
               strip meta, convert seed, add control heights
                         │
                         ▼
@@ -29,7 +29,7 @@ npm run tokens:build          (scripts/tokens-build.mjs)
 
 Sources: `tokens/source/foundation.tokens.json`, `effects.tokens.json`, `textstyles.json`.  
 Builder: `scripts/build-antd-theme.mjs` writes `tokens/dist/antd/theme.json`.  
-Runtime adapter: `packages/fms-ui/src/theme/antdTheme.ts` on branch **`ds/storybook`** (not on `main`).
+Runtime adapter: `packages/fms-ui/src/theme/antdTheme.ts` on branch **`storybook`** (not on `main`).
 
 `foundation.css` exposes `--fms-*` for Storybook / handbook layouts only. Product wrappers use **ConfigProvider** tokens (`--ant-*`) from `antdTheme`.
 
