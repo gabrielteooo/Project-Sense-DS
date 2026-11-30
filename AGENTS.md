@@ -101,7 +101,7 @@ Implement or update wrappers in `packages/fms-ui`. Designers review in Storybook
 
 Phase 1 order: **Button → Dropdown → Input → Side Menu Bar → Header Bar → App Shell**.
 
-Commit token changes on **`main`** first, then merge `main` into **`storybook`**. Nimbus uses foundation tokens only — see `docs/nimbus-fms-foundations.mdc`.
+Commit token changes on **`main`** first, then merge `main` into **`storybook`**.
 
 ---
 
