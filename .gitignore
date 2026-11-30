@@ -1,6 +1,8 @@
 .DS_Store
 **/.npmrc
-.cursor/
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
 *.log
 
 handbook/node_modules/
